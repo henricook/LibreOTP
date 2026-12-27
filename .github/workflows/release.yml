@@ -22,6 +22,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.5
           cache: true
 
       - name: Install dependencies
@@ -42,38 +43,7 @@ jobs:
           else
             VERSION="0.0.0-snapshot.$(date +'%Y%m%d').${GITHUB_SHA::7}"
           fi
-          mkdir -p build/deb/DEBIAN
-          mkdir -p build/deb/usr/bin
-          mkdir -p build/deb/usr/share/applications
-          mkdir -p build/deb/usr/share/pixmaps
-          
-          # Copy binary
-          cp -r build/linux/x64/release/bundle/* build/deb/usr/bin/
-          
-          # Create control file
-          cat > build/deb/DEBIAN/control << EOF
-          Package: libreotp
-          Version: $VERSION
-          Architecture: amd64
-          Maintainer: Henri Cook <henri@henricook.com>
-          Description: LibreOTP - Desktop OTP code generator
-           LibreOTP is a desktop OTP code generator that works with 2FAS exports.
-          Depends: libgtk-3-0, libsecret-1-0
-          EOF
-          
-          # Create .desktop file
-          cat > build/deb/usr/share/applications/libreotp.desktop << EOF
-          [Desktop Entry]
-          Name=LibreOTP
-          Comment=Desktop OTP code generator
-          Exec=/usr/bin/libreotp
-          Icon=libreotp
-          Type=Application
-          Categories=Utility;Security;
-          EOF
-          
-          # Build package
-          dpkg-deb --build build/deb libreotp.deb
+          scripts/build_deb.sh "$VERSION" libreotp.deb
 
       - name: Upload Linux build artifacts
         uses: actions/upload-artifact@v4
@@ -92,6 +62,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.5
           cache: true
       - run: flutter pub get
       - run: flutter build macos
@@ -151,6 +122,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.5
           cache: true
       - run: flutter pub get
       - run: flutter build windows

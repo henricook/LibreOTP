@@ -72,7 +72,6 @@ Plaintext `data.json`, or encrypted vault `data.bin` when local encryption is en
 
 ## Building Deb Packages
 1. `flutter build linux`
-2. Copy `build/linux/x64/release/bundle` to `deb/libreotp_VERSION/opt/libreotp/bundle`
-3. Copy `linux/deb-template/usr` to `deb/libreotp_VERSION/usr`
-4. Update version in `deb/libreotp_VERSION/DEBIAN/control`
-5. `cd deb/ && dpkg-deb --build libreotp_VERSION`
+2. `scripts/build_deb.sh VERSION libreotp.deb` (also what `.github/workflows/release.yml` runs)
+
+The Flutter bundle installs to `/opt/libreotp/bundle`; `/usr/bin` gets only a `libreotp` symlink. Never copy the bundle's `data/` or `lib/` into `/usr/bin` or any other shared directory: `/usr/bin/data` broke `software-properties-gtk`, which looks for a `data` directory beside its own executable.
