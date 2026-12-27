@@ -53,8 +53,9 @@ app.*.map.json
 
 # Release files
 
-/deb/*.deb
-/deb/libreotp_*/opt/libreotp/*
+/*.deb
+
+/.scratch/
 
 # Allow Claude.md
 !!CLAUDE.md
